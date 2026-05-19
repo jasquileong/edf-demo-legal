@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 248 250 252;
+    --surface: 255 255 255;
+    --border: 226 232 240;
+    --text: 15 23 42;
+    --muted: 100 116 139;
+  }
+
+  html,
+  body {
+    background-color: rgb(var(--bg));
+    color: rgb(var(--text));
+    font-feature-settings: "cv11", "ss01", "ss03";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(30, 58, 138, 0.18);
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply bg-white border border-slate-200 rounded-xl shadow-soft;
+  }
+
+  .legal-doc {
+    font-family: var(--font-serif, "Source Serif 4"), Georgia, serif;
+    color: #0f172a;
+    line-height: 1.65;
+  }
+
+  .legal-doc h1,
+  .legal-doc h2 {
+    font-family: var(--font-serif, "Source Serif 4"), Georgia, serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Sutil grid de fondo en hero */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(30, 58, 138, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 58, 138, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Animación pulso para indicador en vivo */
+.live-dot {
+  position: relative;
+}
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 9999px;
+  border: 2px solid currentColor;
+  opacity: 0;
+  animation: live-pulse 1.6s ease-out infinite;
+}
+@keyframes live-pulse {
+  0% { transform: scale(0.6); opacity: 0.6; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
